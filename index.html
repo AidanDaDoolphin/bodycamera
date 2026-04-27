@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <audio id="beep" src="beep.mp3" preload="auto"></audio>
+
+    <script>
+        window.addEventListener('message', function(event) {
+            if (event.data.action === 'playBeep') {
+                const beep = document.getElementById('beep');
+                beep.currentTime = 0;
+                beep.volume = event.data.volume ?? 1.0;
+                beep.play();
+            }
+        });
+    </script>
+</body>
+</html>
